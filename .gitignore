@@ -1,0 +1,6 @@
+git init
+git add .
+git commit -m "Adiciona pasta com projetos"
+git branch -M main
+git remote add origin URL_DO_SEU_REPOSITORIO
+git push -u origin main
