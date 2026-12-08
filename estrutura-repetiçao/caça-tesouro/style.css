@@ -1,0 +1,81 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #9ba2a9, #bdd1d2);
+    color: #000000;
+}
+
+#msg {
+    margin: 0 0 24px;
+    padding: 16px 24px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 6px 18px rgba(35, 70, 55, 0.12);
+    font-size: 1.5rem;
+    font-weight: bold;
+    text-align: center;
+}
+
+#mapa {
+    display: grid;
+    grid-template-columns: repeat(5, 60px);
+    gap: 10px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    box-shadow: 0 12px 30px rgba(35, 70, 55, 0.12);
+}
+
+button {
+    width: 60px;
+    height: 60px;
+    border: none;
+    border-radius: 12px;
+    background: #f0e800;
+    color: white;
+    font-size: 1.35rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 0 #c8d41a;
+}
+
+button:hover {
+    background: #000000;
+    transform: translateY(-3px);
+    box-shadow: 0 7px 0 #000000;
+}
+
+button:active {
+    transform: translateY(1px);
+    box-shadow: 0 2px 0 #000000;
+}
+
+@media (max-width: 420px) {
+    #mapa {
+        grid-template-columns: repeat(5, min(13vw, 60px));
+        gap: 7px;
+        padding: 12px;
+    }
+
+    button {
+        width: min(13vw, 60px);
+        height: min(13vw, 60px);
+        border-radius: 9px;
+    }
+
+    #msg {
+        font-size: 1.2rem;
+    }
+}

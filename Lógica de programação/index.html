@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1ea">
+  <title>Desafio JS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="wordmark" href="#" aria-label="Desafio JS início">
+        <span class="mark">JS</span>
+        <span>desafio<span class="wordmark-light">.js</span></span>
+      </a>
+      <div class="top-stats">
+        <span class="streak">⚡ <b id="streak">0</b></span>
+        <span class="points"><b id="points">0</b> pts</span>
+      </div>
+    </header>
+
+    <section class="welcome screen" id="welcome">
+      <div class="welcome-copy">
+        <span class="kicker">UM JOGO DE LÓGICA</span>
+        <h1>Pense como<br>um <em>programador.</em></h1>
+        <p>Leia o desafio, escolha sua resposta e avance. São 20 fases com situações reais de JavaScript.</p>
+        <button class="btn btn-dark" id="start">Começar partida <span>→</span></button>
+        <div class="welcome-note">20 desafios <i></i> do básico ao avançado <i></i> sem limite de tempo</div>
+      </div>
+
+      <div class="welcome-art" aria-hidden="true">
+        <div class="paper-card card-back">if (ideia) {<br>&nbsp; aprender();<br>}</div>
+        <div class="paper-card card-front">
+          <span class="mini-label">SEU PRÓXIMO PASSO</span>
+          <strong>Entender.<br>Testar.<br>Resolver.</strong>
+          <span class="scribble">01 — 20</span>
+        </div>
+        <span class="art-dot dot-one"></span>
+        <span class="art-dot dot-two"></span>
+      </div>
+    </section>
+
+    <section class="game screen hidden" id="game">
+      <div class="game-meta">
+        <span id="stage-label">FASE 01 / 20</span>
+        <span id="topic-label">FUNDAMENTOS</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="progress"></div>
+      </div>
+
+      <div class="challenge">
+        <div class="challenge-number" id="challenge-number">01</div>
+        <div class="challenge-content">
+          <span class="difficulty" id="difficulty">INICIANTE</span>
+          <h2 id="question">Carregando desafio...</h2>
+          <p id="context" class="context"></p>
+          <pre id="code" class="code hidden"></pre>
+        </div>
+      </div>
+
+      <div class="answers" id="answers"></div>
+
+      <div class="feedback hidden" id="feedback" aria-live="polite">
+        <span class="feedback-icon" id="feedback-icon"></span>
+        <div>
+          <strong id="feedback-title"></strong>
+          <p id="feedback-text"></p>
+        </div>
+      </div>
+
+      <div class="game-footer">
+        <span class="quiet-hint" id="hint">Escolha uma alternativa para continuar.</span>
+        <button class="btn btn-dark" id="continue" disabled>Continuar <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="finish screen hidden" id="finish">
+      <span class="kicker">FIM DE JOGO</span>
+      <h1 id="finish-title">Boa partida.</h1>
+      <p id="finish-copy">Você chegou ao final do desafio.</p>
+
+      <div class="final-score">
+        <strong id="final-points">0</strong>
+        <span>pontos</span>
+      </div>
+
+      <div class="finish-details">
+        <div><strong id="correct-count">0</strong><span>acertos</span></div>
+        <div><strong id="accuracy">0%</strong><span>aproveitamento</span></div>
+        <div><strong id="best-streak">0</strong><span>maior sequência</span></div>
+      </div>
+
+      <div class="review-box" id="review-box"></div>
+      <button class="btn btn-dark" id="play-again">Jogar novamente <span>↻</span></button>
+    </section>
+
+    <footer class="page-foot">
+      <span>JAVASCRIPT · LÓGICA DE PROGRAMAÇÃO</span>
+      <span>APRENDA JOGANDO</span>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

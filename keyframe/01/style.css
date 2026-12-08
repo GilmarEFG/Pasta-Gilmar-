@@ -1,0 +1,99 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(0, 0, 0);
+}
+
+@keyframes rotate {
+        0% {
+            transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg);
+        }
+
+        50%{
+            transform: rotateX(180deg) rotateY(180deg) rotateZ(180deg);
+            opacity: 0;
+        }
+
+        100% {
+            transform: rotateX(360deg) rotateY(360deg) rotateZ(360deg);
+        }
+}
+
+
+.caixa { 
+    width: 200px;
+    height: 200px;
+    background-color: rgb(0, 81, 255);
+    animation: rotate 5s linear infinite;
+    align-items: center;
+
+} 
+
+.caixag { 
+    width: 200px;
+    height: 200px;
+    background-color: rgb(0, 81, 255);
+    animation: rotate 5s linear infinite;
+    align-items: center;
+
+} 
+
+
+.caixagr { 
+    width: 200px;
+    height: 200px;
+    background-color: rgb(0, 81, 255);
+    animation: rotate 5s linear infinite;
+    align-items: center;
+
+} 
+
+
+.caixagra { 
+    width: 200px;
+    height: 200px;
+    background-color: rgb(0, 81, 255);
+    animation: rotate 5s linear infinite;
+    align-items: center;
+
+} 
+
+
+.caixagran { 
+    width: 200px;
+    height: 200px;
+    background-color: rgb(0, 81, 255);
+    animation: rotate 5s linear infinite;
+    align-items: center;
+
+} 
+
+.caixa {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient( 45deg,green,rgb(24, 211, 111),white,rgba(15, 179, 255, 0.954),rgb(41, 41, 255));
+    animation: movimento 3s infinite;
+    border-radius: 50px;
+}
+
+@keyframes movimento {
+
+    0% {
+        transform: translateX(0);
+    
+    }
+
+    50% {
+        transform: translateX(1000px);
+        opacity: 0;
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+

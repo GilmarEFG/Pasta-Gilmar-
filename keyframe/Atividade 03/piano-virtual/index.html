@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#24231f">
+  <meta name="description" content="Piano virtual de 88 teclas com som inspirado em piano upright.">
+  <title>Piano Virtual — 88 Teclas</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="pagina">
+    <header class="cabecalho">
+      <div>
+        <p class="etiqueta">PIANO VIRTUAL</p>
+        <h1>88 teclas</h1>
+        <p class="subtitulo">Som sintetizado inspirado em piano upright acústico</p>
+      </div>
+      <div class="status"><span class="indicador"></span> Pronto para tocar</div>
+    </header>
+
+    <section class="painel">
+      <div class="instrucoes">
+        <span>Toque nas teclas ou use o teclado do computador</span>
+        <span class="atalhos">
+          Linha Z–/ &nbsp;·&nbsp; A–] &nbsp;·&nbsp; Q–= &nbsp;·&nbsp; ↑↓ muda oitava
+        </span>
+      </div>
+      <div class="area-piano" aria-label="Piano virtual de 88 teclas">
+        <div class="piano" id="piano"></div>
+      </div>
+      <div class="rodape">
+        <span>88 teclas · Lá₀ a Dó₈ · todas visíveis</span>
+        <span>Setas ↑ ↓ ou Page Up/Down alteram a oitava do teclado</span>
+      </div>
+    </section>
+    <p class="nota">
+      Dica: o som é gerado em tempo real pelo navegador (síntese com parciais + inarmonicidade + ruído de martelo).
+      Não é sample de piano real, mas foi ajustado para se aproximar da resposta de um piano vertical.
+      Use as setas do teclado para subir/descer a oitava e alcançar todas as 88 teclas.
+    </p>
+  </main>
+</body>
+</html>

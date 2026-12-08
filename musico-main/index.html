@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palco — encontre o som do seu momento</title>
+  <!-- Fontes do Google: Instrument Serif (títulos) e Work Sans (textos) -->
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <a class="logo" href="#"><span class="logo-icone">♪</span> Palco</a>
+    <input id="busca" type="search" placeholder="Busque por músico, estilo ou cidade">
+    <button class="btn claro" onclick="alert('Tela de login em breve!')">Entrar</button>
+    <a class="btn laranja" href="#calculadora">Calcular cachê</a>
+  </header>
+
+  <div class="pagina">
+
+    <!-- Menu lateral -->
+    <aside class="menu">
+      <a class="ativo" href="#">Início</a>
+      <a href="#">Descobrir</a>
+      <a href="#">Minha agenda</a>
+      <a href="#">Mensagens <span class="badge">3</span></a>
+      <a href="#">Salvos</a>
+
+      <p class="rotulo">SEU PERFIL</p>
+      <button class="btn claro largo">Sou músico</button>
+
+      <div class="card verde">
+        <h3>Um preço justo para cada acorde.</h3>
+        <p>Considere tempo, deslocamento e repertório em segundos.</p>
+        <a class="btn dourado" href="#calculadora">Simular agora</a>
+      </div>
+    </aside>
+
+    <!-- Conteúdo central -->
+    <main>
+      <p class="rotulo laranja">MÚSICA POR PERTO</p>
+      <h1>Encontre o som do seu momento.</h1>
+      <p class="sub">Conheça artistas, veja apresentações e contrate com tranquilidade.</p>
+
+      <!-- Filtros (cada botão chama a função filtrar) -->
+      <div class="chips">
+        <button class="chip ativo" onclick="filtrar('', this)">✓ Para você</button>
+        <button class="chip" onclick="filtrar('mpb', this)">MPB</button>
+        <button class="chip" onclick="filtrar('voz e violão', this)">Voz e violão</button>
+        <button class="chip" onclick="filtrar('samba', this)">Samba</button>
+        <button class="chip" onclick="filtrar('jazz', this)">Jazz</button>
+        <button class="chip" onclick="filtrar('gospel', this)">Gospel</button>
+        <button class="chip" onclick="filtrar('km', this)">Até 20 km</button>
+      </div>
+
+      <!-- Recomendação -->
+      <section class="card verde grande">
+        <p class="rotulo dourado">RECOMENDAÇÃO INTELIGENTE</p>
+        <h2>Conte como será seu evento</h2>
+        <p>Descreva o clima, repertório, formação desejada e quanto pretende investir.</p>
+        <textarea id="evento" placeholder="Ex.: casamento intimista para 80 pessoas, MPB e bossa nova, até R$ 1.500..."></textarea>
+        <button class="btn dourado" onclick="encontrar()">Encontrar artistas</button>
+      </section>
+
+      <!-- Perto de você -->
+      <section class="card">
+        <p class="rotulo laranja">NA SUA REGIÃO</p>
+        <h2>Músicos e bandas perto de você</h2>
+        <button class="btn laranja" onclick="pegarLocalizacao()">Usar minha localização</button>
+        <div class="carrossel" id="carrossel"></div>
+      </section>
+
+      <!-- Os posts são criados pelo JavaScript -->
+      <div id="feed"></div>
+    </main>
+
+    <!-- Coluna da direita -->
+    <aside class="direita">
+
+      <section class="card" id="calculadora">
+        <p class="rotulo laranja">CALCULADORA DE CACHÊ</p>
+        <h2>Quanto cobrar?</h2>
+        <p class="muted">Uma referência transparente para músico e cliente.</p>
+
+        <label>Duração <b id="txtDuracao">2h</b></label>
+        <input type="range" id="duracao" min="60" max="360" step="30" value="120">
+
+        <label>Instrumento / formação</label>
+        <select id="instrumento"></select>
+
+        <label>Distância até o evento <b id="txtDistancia">12 km</b></label>
+        <input type="range" id="distancia" min="0" max="120" step="2" value="12">
+
+        <label>Repertório</label>
+        <select id="repertorio">
+          <option value="0">Repertório do músico</option>
+          <option value="160" selected>Repertório misto</option>
+          <option value="340">Repertório personalizado</option>
+        </select>
+
+        <label>Quantidade de músicas <b id="txtMusicas">18</b></label>
+        <input type="range" id="musicas" min="8" max="60" step="1" value="18">
+
+        <div class="resultado">
+          <p class="rotulo">CACHÊ SUGERIDO</p>
+          <div class="linha-total">
+            <strong id="total">R$ 0</strong>
+            <span class="selo">estimativa</span>
+          </div>
+          <p class="linha"><span>Tempo e formação</span> <span id="valTempo"></span></p>
+          <p class="linha"><span>Deslocamento</span> <span id="valDesl"></span></p>
+          <p class="linha"><span>Repertório e músicas</span> <span id="valRep"></span></p>
+          <button class="btn dourado largo" onclick="alert('Em breve: contratação!')">Continuar para contratar</button>
+          <p class="seguro">🔒 Dados e contratação protegidos</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Mais próximo</h3>
+        <button class="btn claro" onclick="pegarLocalizacao()">Localizar</button>
+        <div id="proximo"></div>
+      </section>
+
+    </aside>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+* {
+    box-sizing: border-box;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient( 45deg,green,rgb(24, 211, 111),white,rgba(15, 179, 255, 0.954),rgb(41, 41, 255));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+
+.card {
+    width: 350px;
+    background: linear-gradient(rgb(84, 84, 240),rgba(81, 200, 255, 0.954),white,rgb(24, 211, 111),green);
+    padding: 30px;
+    border-radius: 20px;
+    Text-align: center;
+    box-shadow: 5 5px 70px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+    box-shadow: 0 0px 45px rgb(0, 0, 0);
+}
+
+
+.card:hover {
+    transform: scale(1.30);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+}
+
+
+.foto {
+    font-size: 60px;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 5px gray;
+}
+
+.logoo {
+    height: 100px;
+    width: 200px;
+}
+
+h1 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+
+h2 {
+    font-size: 18px;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+
+p {
+    color: #444;
+    line-height: 1.5;
+    margin-bottom: 15px;
+}
+
+
+hr {
+    margin: 25px 0;
+    border: none;
+    border-top: 1px solid #aaa;
+}
+
+
+.links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+.links a {
+    text-decoration: none;
+    background-color: #222;
+    color: white;
+    padding: 12px;
+    border-radius: 8px;
+    transition:0.3s;
+}
+
+
+.links a:hover {
+    background-color: #444;
+    transform: scale(1.05);
+}
+
+
+.qrcode {
+    width: 180px;
+    height: 180px;
+    margin-top: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}

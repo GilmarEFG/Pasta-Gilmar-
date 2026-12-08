@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1e1e1e">
+  <meta name="description" content="Piano virtual de 88 teclas com som realista, reverb e controles pelo teclado.">
+  <title>Piano Virtual — 88 Teclas</title>
+  
+  <style>
+    /* =========================================================
+       CSS - ESTILIZAÇÃO E LAYOUT DO PIANO
+       ========================================================= */
+    :root {
+      --fundo-pagina: #1a1a1a;
+      --cor-texto: #e0e0e0;
+      --destaque: #d4af37; /* Dourado */
+      --white-w: calc(100% / 52); /* 52 teclas brancas no total de 88 */
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--fundo-pagina);
+      color: var(--cor-texto);
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 15px;
+    }
+
+    .pagina {
+      width: min(1300px, 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* Cabeçalho */
+    .cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      border-bottom: 2px solid #333;
+      padding-bottom: 15px;
+    }
+
+    .titulos h1 {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 300;
+      letter-spacing: 1px;
+    }
+
+    .titulos .etiqueta {
+      color: var(--destaque);
+      font-size: 12px;
+      font-weight: bold;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .status-box {
+      background: #2a2a2a;
+      padding: 8px 15px;
+      border-radius: 20px;
+      font-size: 13px;
+      color: #aaa;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: inset 0 2px 5px rgba(0,0,0,0.5);
+    }
+
+    .indicador {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 8px #4caf50;
+    }
+
+    /* Controles e Instruções */
+    .painel-controles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #222;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      color: #999;
+    }
+
+    .atalhos kbd {
+      background: #333;
+      color: #ddd;
+      padding: 3px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 12px;
+      box-shadow: 0 2px 0 #111;
+    }
+
+    /* Área do Piano */
+    .area-piano {
+      background: #111;
+      padding: 20px 10px;
+      border-radius: 12px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.8), inset 0 5px 15px rgba(0,0,0,1);
+      border: 1px solid #333;
+      border-top: 4px solid #0a0a0a;
+    }
+
+    .piano {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 240px;
+      border-radius: 3px;
+      /* Impede arrastar a tela ou selecionar texto ao tocar no celular */
+      user-select: none;
+      touch-action: none;
+    }
+
+    /* Teclas Brancas */
+    .tecla {
+      position: relative;
+      flex: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      outline: none;
+    }
+
+    .tecla.branca {
+      width: var(--white-w);
+      height: 100%;
+      background: linear-gradient(to bottom, #fff 0%, #f4f4f4 80%, #e0e0e0 100%);
+      border: 1px solid #ccc;
+      border-top: none;
+      border-radius: 0 0 6px 6px;
+      box-shadow: 
+        inset 0 1px 0px #fff, 
+        inset 0 -2px 3px rgba(0,0,0,0.1),
+        0 4px 4px rgba(0,0,0,0.3);
+      z-index: 1;
+      transition: background 0.1s, transform 0.05s, box-shadow 0.05s;
+    }
+
+    .tecla.branca.ativa {
+      background: linear-gradient(to bottom, #e6e6e6 0%, #d4d4d4 100%);
+      transform: translateY(2px) rotateX(2deg);
+      box-shadow: 
+        inset 0 -1px 2px rgba(0,0,0,0.2),
+        0 1px 2px rgba(0,0,0,0.4);
+    }
+
+    /* Teclas Pretas */
+    .tecla.preta {
+      position: absolute;
+      top: 0;
+      /* Largura ideal para tecla preta (~60% da branca) */
+      width: calc(var(--white-w) * 0.65);
+      height: 64%;
+      background: linear-gradient(to bottom, #333 0%, #111 80%, #000 100%);
+      border: 1px solid #000;
+      border-radius: 0 0 4px 4px;
+      box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.2), 
+        inset 0 -2px 2px rgba(0,0,0,0.5),
+        2px 4px 6px rgba(0,0,0,0.6);
+      z-index: 2;
+      transition: transform 0.05s, box-shadow 0.05s;
+    }
+
+    .tecla.preta.ativa {
+      transform: translateY(2px) scaleY(0.98);
+      box-shadow: 
+        inset 0 1px 1px rgba(255,255,255,0.1), 
+        0 1px 2px rgba(0,0,0,0.8);
+      background: linear-gradient(to bottom, #222 0%, #050505 100%);
+    }
+
+    /* Rótulos visuais nas teclas (apenas algumas para guia) */
+    .tecla .rotulo {
+      position: absolute;
+      bottom: 12px;
+      width: 100%;
+      text-align: center;
+      font-size: 10px;
+      font-weight: bold;
+      color: #999;
+      pointer-events: none; /* Deixa o clique passar */
+    }
+    
+    .tecla.preta .rotulo {
+      bottom: 8px;
+      font-size: 9px;
+      color: #555;
+    }
+
+    .nota-rodape {
+      text-align: center;
+      color: #666;
+      font-size: 12px;
+      line-height: 1.5;
+      max-width: 800px;
+      margin: 10px auto;
+    }
+
+    /* Responsividade */
+    @media (max-width: 900px) {
+      .piano { height: 180px; }
+      .titulos h1 { font-size: 24px; }
+      .tecla .rotulo { font-size: 8px; bottom: 6px; }
+    }
+    
+    @media (max-width: 650px) {
+      .cabecalho, .painel-controles { flex-direction: column; align-items: flex-start; gap: 15px; }
+      .piano { height: 140px; }
+      .tecla .rotulo { display: none; }
+      .status-box { align-self: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="pagina">
+    <header class="cabecalho">
+      <div class="titulos">
+        <div class="etiqueta">Piano Virtual</div>
+        <h1>Grand Piano — 88 Teclas</h1>
+      </div>
+      <div class="status-box" id="status-oitava">
+        <div class="indicador"></div> Oitava Base: C3
+      </div>
+    </header>
+
+    <div class="painel-controles">
+      <div>
+        <strong>Teclado PC:</strong><br>
+        <span style="font-size:12px">Inferior: <kbd>Z</kbd> ao <kbd>M</kbd> (Brancas) / <kbd>S</kbd> ao <kbd>J</kbd> (Pretas)</span><br>
+        <span style="font-size:12px">Superior: <kbd>Q</kbd> ao <kbd>P</kbd> (Brancas) / <kbd>2</kbd> ao <kbd>0</kbd> (Pretas)</span>
+      </div>
+      <div class="atalhos">
+        Mudar Oitava: <kbd>↑</kbd> ou <kbd>↓</kbd>
+      </div>
+    </div>
+
+    <div class="area-piano">
+      <div class="piano" id="piano" role="application" aria-label="Piano">
+        <!-- As teclas serão geradas via JavaScript aqui -->
+      </div>
+    </div>
+
+    <p class="nota-rodape">
+      A Síntese utiliza a Web Audio API com ruído de martelo e efeito de reverb customizado.
+      Use fones de ouvido para uma experiência estéreo aprimorada.
+    </p>
+  </main>
+
+  <script>
+    /* =========================================================
+       JAVASCRIPT - LÓGICA, MAPEAMENTO E MOTOR DE ÁUDIO
+       ========================================================= */
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const piano = document.getElementById("piano");
+    
+    const PRIMEIRA_NOTA = 21; // A0
+    const ULTIMA_NOTA = 108;  // C8
+    const teclasPorMidi = new Map();
+    const notasAtivas = new Map();
+    
+    let oitavaDoTeclado = 3; // Padrão: base Z = C3 (Midi 48)
+
+    // Layout Intuitivo de Teclado de PC (Mapeamento Relativo a Semitons)
+    // Linha inferior controla a oitava base, Linha superior controla a oitava acima.
+    const MAPA = {
+      // Linha Inferior (Brancas)
+      "z": 0, "x": 2, "c": 4, "v": 5, "b": 7, "n": 9, "m": 11, ",": 12, ".": 14, "/": 16,
+      // Linha Inferior (Pretas)
+      "s": 1, "d": 3, "g": 6, "h": 8, "j": 10, "l": 13, ";": 15,
+
+      // Linha Superior (Brancas) - Começa 1 Oitava Acima (+12 semitons)
+      "q": 12, "w": 14, "e": 16, "r": 17, "t": 19, "y": 21, "u": 23, "i": 24, "o": 26, "p": 28, "[": 29, "]": 31,
+      // Linha Superior (Pretas)
+      "2": 13, "3": 15, "5": 18, "6": 20, "7": 22, "9": 25, "0": 27, "=": 30
+    };
+
+    const notasPretas = new Set([1, 3, 6, 8, 10]);
+
+    // ===== MOTOR DE ÁUDIO =====
+
+    // Criação do Reverb Procedural (Impulse Response de Sala)
+    function criarReverbBuffer() {
+      const sampleRate = audioCtx.sampleRate;
+      const length = sampleRate * 2.5; // 2.5 segundos de cauda de reverb
+      const impulse = audioCtx.createBuffer(2, length, sampleRate);
+      for (let c = 0; c < 2; c++) {
+        const channelData = impulse.getChannelData(c);
+        for (let i = 0; i < length; i++) {
+          // Decaimento exponencial suave para simular sala
+          channelData[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / length, 4.5);
+        }
+      }
+      return impulse;
+    }
+
+    // Configurando o barramento principal de áudio (Master Bus com Reverb)
+    const masterGain = audioCtx.createGain();
+    const convolver = audioCtx.createConvolver();
+    convolver.buffer = criarReverbBuffer();
+    
+    const dryGain = audioCtx.createGain(); // Som seco
+    const wetGain = audioCtx.createGain(); // Som com efeito (Reverb)
+    
+    dryGain.gain.value = 0.8; 
+    wetGain.gain.value = 0.35; // Intensidade do Reverb
+    
+    masterGain.connect(dryGain);
+    masterGain.connect(convolver);
+    convolver.connect(wetGain);
+    
+    dryGain.connect(audioCtx.destination);
+    wetGain.connect(audioCtx.destination);
+
+    masterGain.gain.value = 1.0; // Volume global
+
+    function frequenciaMIDI(numero) {
+      return 440 * Math.pow(2, (numero - 69) / 12);
+    }
+
+    function nomeNota(numero) {
+      const nomes = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"];
+      return `${nomes[numero % 12]}${Math.floor(numero / 12) - 1}`;
+    }
+
+    // Geração das Teclas na DOM
+    function construirTeclado() {
+      let brancasContadas = 0;
+      const totalBrancas = 52;
+
+      for (let midi = PRIMEIRA_NOTA; midi <= ULTIMA_NOTA; midi++) {
+        const semitom = midi % 12;
+        const ehPreta = notasPretas.has(semitom);
+        
+        const tecla = document.createElement("button");
+        tecla.className = `tecla ${ehPreta ? "preta" : "branca"}`;
+        tecla.dataset.midi = midi;
+        
+        // Rótulo para ajudar visualização (apenas Dós e algumas outras)
+        const rotulo = document.createElement("span");
+        rotulo.className = "rotulo";
+        if (!ehPreta && semitom === 0) rotulo.textContent = nomeNota(midi); // Exibir Dó (C)
+        tecla.appendChild(rotulo);
+
+        if (ehPreta) {
+          // Centraliza a tecla preta sobre a divisão das brancas
+          const offset = ((brancasContadas - 0.5) / totalBrancas) * 100;
+          tecla.style.left = `calc(${offset}% - (var(--white-w) * 0.325))`;
+          piano.appendChild(tecla);
+        } else {
+          piano.appendChild(tecla);
+          brancasContadas++;
+        }
+
+        // Eventos de Toque/Mouse
+        tecla.addEventListener("pointerdown", (e) => {
+          e.preventDefault();
+          iniciarNota(midi, tecla);
+        });
+        tecla.addEventListener("pointerup", () => soltarNota(midi, tecla));
+        tecla.addEventListener("pointerleave", (e) => {
+          if (e.buttons > 0) soltarNota(midi, tecla);
+        });
+        tecla.addEventListener("pointercancel", () => soltarNota(midi, tecla));
+
+        teclasPorMidi.set(midi, tecla);
+      }
+    }
+
+    // Envelope e Síntese de Som Suavizada
+    function criarEnvelope(gainNode, agora, intensidade, midi) {
+      const fatorGrave = Math.max(0.3, 1 - (midi - 21) / 100);
+      // Ataque um pouco mais suave que antes para não estalar
+      const attack = 0.005 + (midi < 40 ? 0.005 : 0);
+      const dec1 = 0.1 + fatorGrave * 0.1;
+      const dec2 = 0.6 + fatorGrave * 1.5;
+      const release = 1.5 + fatorGrave * 2.0;
+
+      gainNode.gain.setValueAtTime(0.0001, agora);
+      gainNode.gain.exponentialRampToValueAtTime(intensidade, agora + attack);
+      gainNode.gain.exponentialRampToValueAtTime(intensidade * 0.6, agora + dec1);
+      gainNode.gain.exponentialRampToValueAtTime(intensidade * 0.1, agora + dec2);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, agora + release);
+    }
+
+    function iniciarNota(midi, elemento) {
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      if (notasAtivas.has(midi)) return;
+
+      const agora = audioCtx.currentTime;
+      const frequencia = frequenciaMIDI(midi);
+
+      // Volume ajustado
+      const baseVol = 0.8;
+      const volume = baseVol * (
+        midi < 36 ? 0.25 :
+        midi < 50 ? 0.20 :
+        midi < 72 ? 0.16 :
+        midi < 96 ? 0.12 : 0.09
+      );
+
+      const vozGain = audioCtx.createGain();
+      vozGain.gain.value = 0.0001;
+
+      // Filtro Lowpass mais fechado para som mais doce e menos estridente
+      const filtro = audioCtx.createBiquadFilter();
+      filtro.type = "lowpass";
+      const corte = Math.min(8000, frequencia * 8 + 1000); 
+      filtro.frequency.setValueAtTime(corte * 0.4, agora);
+      filtro.frequency.exponentialRampToValueAtTime(corte, agora + 0.04);
+      filtro.frequency.exponentialRampToValueAtTime(corte * 0.3, agora + 2.0);
+      filtro.Q.value = 0.5;
+
+      vozGain.connect(filtro);
+      filtro.connect(masterGain); // Envia para o bus com reverb
+
+      criarEnvelope(vozGain, agora, volume, midi);
+
+      const osciladores = [];
+      const inharm = 0.0001 + (midi > 70 ? 0.00015 : 0);
+
+      // Partiais ajustados para menos brilho artificial
+      const parciais = [
+        { n: 1,    nivel: 1.00, tipo: "sine", dur: 4.0 }, 
+        { n: 2,    nivel: 0.40, tipo: "sine", dur: 2.5 },
+        { n: 3,    nivel: 0.15, tipo: "sine", dur: 1.5 },
+        { n: 4.02, nivel: 0.08, tipo: "sine", dur: 1.0 },
+        { n: 5.10, nivel: 0.04, tipo: "sine", dur: 0.6 },
+        { n: 6.20, nivel: 0.02, tipo: "sine", dur: 0.3 }
+      ];
+
+      parciais.forEach(p => {
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        const freqP = frequencia * p.n * (1 + inharm * p.n * p.n);
+
+        osc.type = p.tipo;
+        osc.frequency.setValueAtTime(freqP, agora);
+        
+        // Detune leve para simular múltiplas cordas no piano
+        osc.detune.setValueAtTime((Math.random() - 0.5) * 3, agora);
+
+        const nivel = p.nivel * (midi > 85 ? 0.5 : 1);
+        g.gain.setValueAtTime(nivel, agora);
+        g.gain.exponentialRampToValueAtTime(0.0001, agora + p.dur * (0.8 + Math.random() * 0.2));
+
+        osc.connect(g);
+        g.connect(vozGain);
+        osc.start(agora);
+        osc.stop(agora + p.dur + 0.1);
+        osciladores.push(osc);
+      });
+
+      // Ruído do Martelo (reduzido e suavizado)
+      const durRuido = 0.02;
+      const sampleRate = audioCtx.sampleRate;
+      const buffer = audioCtx.createBuffer(1, Math.floor(sampleRate * durRuido), sampleRate);
+      const dados = buffer.getChannelData(0);
+      for (let i = 0; i < dados.length; i++) {
+        const env = 1 - i / dados.length;
+        dados[i] = (Math.random() * 2 - 1) * env * env;
+      }
+      
+      const ruido = audioCtx.createBufferSource();
+      ruido.buffer = buffer;
+      const fRuido = audioCtx.createBiquadFilter();
+      fRuido.type = "bandpass";
+      fRuido.frequency.value = Math.min(3000, frequencia * 4); // Filtro do ruído ajustado
+      fRuido.Q.value = 1.0;
+      
+      const gRuido = audioCtx.createGain();
+      const nivRuido = midi < 50 ? 0.015 : (midi > 85 ? 0.005 : 0.01);
+      gRuido.gain.setValueAtTime(nivRuido, agora);
+      gRuido.gain.exponentialRampToValueAtTime(0.0001, agora + durRuido);
+
+      ruido.connect(fRuido);
+      fRuido.connect(gRuido);
+      gRuido.connect(vozGain);
+      ruido.start(agora);
+
+      elemento.classList.add("ativa");
+      notasAtivas.set(midi, { saida: vozGain, osciladores, elemento, filtro });
+
+      // Limpeza de segurança
+      window.setTimeout(() => {
+        if (notasAtivas.has(midi)) soltarNota(midi, elemento);
+      }, 10000);
+    }
+
+    function soltarNota(midi, elemento) {
+      const nota = notasAtivas.get(midi);
+      if (!nota) {
+        elemento?.classList.remove("ativa");
+        return;
+      }
+
+      const agora = audioCtx.currentTime;
+      // Release mais suave
+      nota.saida.gain.cancelScheduledValues(agora);
+      nota.saida.gain.setTargetAtTime(0.0001, agora, 0.15);
+
+      if (nota.filtro) {
+        nota.filtro.frequency.cancelScheduledValues(agora);
+        nota.filtro.frequency.setTargetAtTime(200, agora, 0.15);
+      }
+
+      elemento.classList.remove("ativa");
+      notasAtivas.delete(midi);
+    }
+
+    // ====== EVENTOS DE TECLADO ======
+
+    function getMidiPelaTecla(tecla) {
+      const indice = MAPA[tecla];
+      if (indice === undefined) return null;
+      // Base da oitava selecionada (ex: oitava 3 = Dó 3 = Midi 48)
+      const baseMidi = (oitavaDoTeclado + 1) * 12; 
+      return baseMidi + indice;
+    }
+
+    function atualizarPainelOitava() {
+      const baseMidi = (oitavaDoTeclado + 1) * 12;
+      document.getElementById("status-oitava").innerHTML = 
+        `<div class="indicador"></div> Oitava Base: ${nomeNota(baseMidi)}`;
+    }
+
+    window.addEventListener("keydown", (e) => {
+      // Ignora repetições (quando o usuário segura a tecla) e atalhos de navegador
+      if (e.repeat || e.ctrlKey || e.metaKey || e.altKey || ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) return;
+
+      if (e.key === "ArrowDown") {
+        oitavaDoTeclado = Math.max(0, oitavaDoTeclado - 1);
+        atualizarPainelOitava();
+        e.preventDefault();
+        return;
+      }
+      if (e.key === "ArrowUp") {
+        oitavaDoTeclado = Math.min(6, oitavaDoTeclado + 1);
+        atualizarPainelOitava();
+        e.preventDefault();
+        return;
+      }
+
+      const tecla = e.key.toLowerCase();
+      const midi = getMidiPelaTecla(tecla);
+      
+      if (midi !== null && midi >= PRIMEIRA_NOTA && midi <= ULTIMA_NOTA) {
+        e.preventDefault();
+        const el = teclasPorMidi.get(midi);
+        if (el) iniciarNota(midi, el);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      const tecla = e.key.toLowerCase();
+      const midi = getMidiPelaTecla(tecla);
+      if (midi !== null) {
+        const el = teclasPorMidi.get(midi);
+        soltarNota(midi, el);
+      }
+    });
+
+    // Se o usuário clicar fora da aba, silencia as notas
+    window.addEventListener("blur", () => {
+      for (const [midi, nota] of notasAtivas) {
+        soltarNota(midi, nota.elemento);
+      }
+    });
+
+    // Inicialização
+    construirTeclado();
+    atualizarPainelOitava();
+
+  </script>
+</body>
+</html>

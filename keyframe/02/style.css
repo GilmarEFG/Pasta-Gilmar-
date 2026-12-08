@@ -1,0 +1,23 @@
+.caixa {
+    width: 100px;
+    height: 100px;
+    background: red;
+    animation: movimento 3s infinite;
+}
+
+@keyframes movimento {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(2000px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+

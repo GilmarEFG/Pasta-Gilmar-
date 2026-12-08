@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Postal — CEP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <div class="faixa-topo"></div>
+
+        <header class="cabecalho">
+            <span class="etiqueta">DNE • BRASIL</span>
+            <h1>Consulta de Endereço</h1>
+            <p>Insira o código postal para localizar o logradouro.</p>
+        </header>
+
+        <form id="form-endereco" novalidate>
+            <div class="campo-principal">
+                <label for="cep">CÓDIGO POSTAL (CEP)</label>
+                <div class="grupo-busca">
+                    <input
+                        type="text"
+                        id="cep"
+                        inputmode="numeric"
+                        placeholder="00000-000"
+                        maxlength="9"
+                        autocomplete="postal-code"
+                    >
+                    <button type="button" id="buscar">Consultar</button>
+                </div>
+                <p id="aviso" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="divisor"></div>
+
+            <div class="grade-campos">
+                <div class="campo">
+                    <label for="rua">LOGRADOURO</label>
+                    <input type="text" id="rua" placeholder="—" readonly>
+                </div>
+
+                <div class="campo">
+                    <label for="bairro">BAIRRO</label>
+                    <input type="text" id="bairro" placeholder="—" readonly>
+                </div>
+
+                <div class="linha-tripla">
+                    <div class="campo">
+                        <label for="cidade">MUNICÍPIO</label>
+                        <input type="text" id="cidade" placeholder="—" readonly>
+                    </div>
+
+                    <div class="campo">
+                        <label for="uf">UF</label>
+                        <input type="text" id="uf" placeholder="—" readonly>
+                    </div>
+
+                    <div class="campo">
+                        <label for="ddd">DDD</label>
+                        <input type="text" id="ddd" placeholder="—" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="rodape">
+                <span class="fonte-dados">Base ViaCEP</span>
+                <button type="button" id="limpar">Limpar formulário</button>
+            </footer>
+        </form>
+    </main>
+</body>
+</html>

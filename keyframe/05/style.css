@@ -1,0 +1,29 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background-color: rgb(0, 0, 0);
+}
+
+.caixa {
+    width: 200px;
+    padding: 200px;
+    background-color: blue;
+    color: white;
+    text-align: center;
+    animation: aparecer 3s infinite ease-in-out;
+    align-items: center;
+}
+
+@keyframes aparecer {
+
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+
+}

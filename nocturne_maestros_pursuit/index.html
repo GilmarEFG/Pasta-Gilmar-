@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#080b12">
+  <title>NOCTURNE — Maestro's Pursuit</title>
+  <link rel="stylesheet" href="./styles/main.css">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Nocturne: Maestro's Pursuit">
+    <canvas id="game-canvas" aria-label="Área do jogo 3D"></canvas>
+    <div class="vignette"></div>
+    <header class="hud" id="hud" hidden>
+      <div class="stat stat-score"><span class="eyebrow">DISTÂNCIA</span><strong id="distance">0 m</strong></div>
+      <div class="stat stat-fragments"><span class="eyebrow">CLAVES DE SOL</span><strong id="fragments">0</strong></div>
+      <div class="maestro-meter">
+        <div class="meter-label"><span>O MAESTRO</span><span id="threat-label">DISTANTE</span></div>
+        <div class="meter-track"><span id="threat-fill"></span></div>
+      </div>
+      <button class="icon-button pause-button" id="pause-button" aria-label="Pausar jogo">Ⅱ</button>
+      <div class="alert" id="threat-alert" hidden>O MAESTRO ESTÁ PERTO — FUJA!</div>
+    </header>
+
+    <section class="screen menu-screen" id="start-screen">
+      <div class="menu-copy">
+        <div class="brand-mark">N<span>O</span>CTURNE</div>
+        <div class="subtitle">MAESTRO'S PURSUIT</div>
+        <div class="ornament"><i></i><span>♫</span><i></i></div>
+        <p>Uma corrida através de um teatro amaldiçoado.<br>Não deixe a música terminar.</p>
+        <button class="primary-button" id="play-button">JOGAR <span>→</span></button>
+        <button class="text-button" id="how-button">COMO JOGAR</button>
+        <div class="best-score">RECORDE <strong id="menu-best">0</strong></div>
+      </div>
+      <div class="menu-note">UMA FUGA EM TRÊS MOVIMENTOS</div>
+    </section>
+
+    <section class="screen info-screen" id="how-screen" hidden>
+      <div class="panel">
+        <div class="eyebrow">SOBREVIVA À ORQUESTRA</div>
+        <h2>Como jogar</h2>
+        <div class="control-row"><kbd>←</kbd><kbd>→</kbd><span>Trocar de faixa</span></div>
+        <div class="control-row"><kbd>↑</kbd><kbd>ESPAÇO</kbd><span>Pular obstáculos baixos</span></div>
+        <div class="control-row"><kbd>↓</kbd><span>Deslizar sob barreiras altas</span></div>
+        <p>Desvie dos obstáculos e colete claves de sol. Cada colisão aproxima o Maestro. Três erros podem acabar com sua fuga.</p>
+        <button class="primary-button" id="how-back-button">ENTENDI</button>
+      </div>
+    </section>
+
+    <section class="screen info-screen" id="pause-screen" hidden>
+      <div class="panel">
+        <div class="eyebrow">A ORQUESTRA ESPERA</div>
+        <h2>Em pausa</h2>
+        <button class="primary-button" id="resume-button">CONTINUAR</button>
+        <button class="secondary-button" id="restart-pause-button">REINICIAR</button>
+        <button class="text-button" id="menu-pause-button">VOLTAR AO MENU</button>
+      </div>
+    </section>
+
+    <section class="screen info-screen" id="gameover-screen" hidden>
+      <div class="panel result-panel">
+        <div class="eyebrow">A ÚLTIMA NOTA</div>
+        <h2>O Maestro alcançou você.</h2>
+        <p id="end-reason">A fuga terminou.</p>
+        <div class="result-grid">
+          <div><span>DISTÂNCIA</span><strong id="final-distance">0 m</strong></div>
+          <div><span>CLAVES DE SOL</span><strong id="final-fragments">0</strong></div>
+          <div><span>PONTUAÇÃO</span><strong id="final-score">0</strong></div>
+          <div><span>RECORDE</span><strong id="final-best">0</strong></div>
+        </div>
+        <button class="primary-button" id="again-button">TENTAR NOVAMENTE ↻</button>
+        <button class="text-button" id="menu-end-button">VOLTAR AO MENU</button>
+      </div>
+    </section>
+
+    <div class="touch-controls" id="touch-controls" hidden>
+      <button data-action="left" aria-label="Mover para esquerda">←</button>
+      <button data-action="jump" aria-label="Pular">↑</button>
+      <button data-action="slide" aria-label="Deslizar">↓</button>
+      <button data-action="right" aria-label="Mover para direita">→</button>
+    </div>
+    <div class="toast" id="toast" aria-live="polite"></div>
+    <div class="loading-screen" id="loading-screen">
+      <div class="loading-title">NOCTURNE</div><div class="loading-line"><span></span></div>
+      <p id="loading-message">Preparando o teatro...</p>
+    </div>
+    <noscript>Este jogo precisa de JavaScript habilitado.</noscript>
+  </main>
+  <script>
+    window.__NOCTURNE_BOOTED__ = false;
+    window.setTimeout(() => {
+      if (!window.__NOCTURNE_BOOTED__) {
+        const screen = document.getElementById('loading-screen');
+        if (screen) screen.innerHTML = '<div class="loading-title">FALHA AO CARREGAR</div><p>Não foi possível carregar a biblioteca 3D. Confira sua conexão e recarregue a página.</p>';
+      }
+    }, 12000);
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

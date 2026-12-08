@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>O Hospital Abandonado</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div id="game-background">
+
+        <div class="background-dark"></div>
+
+        <main class="container">
+
+            <!-- TELA INICIAL -->
+
+            <section
+                id="title-screen"
+                class="screen"
+            >
+
+                <div class="title-box">
+
+                    <h1>
+                        O HOSPITAL ABANDONADO
+                    </h1>
+
+                    <p>
+                        Você acordou sozinho em um
+                        hospital abandonado.
+                    </p>
+
+                    <p>
+                        Descubra o que aconteceu
+                        e encontre uma saída.
+                    </p>
+
+                    <button onclick="startGame()">
+                        ENTRAR NO HOSPITAL
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- TELA DO JOGO -->
+
+            <section
+                id="game-screen"
+                class="hidden"
+            >
+
+                <!-- STATUS -->
+
+                <div class="status">
+
+                    <div class="status-box">
+
+                        <span>🧠 Sanidade</span>
+
+                        <strong id="sanity-number">
+                            100%
+                        </strong>
+
+                        <div class="bar">
+
+                            <div
+                                id="sanity-fill"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-box">
+
+                        <span>🔦 Lanterna</span>
+
+                        <strong id="battery-number">
+                            100%
+                        </strong>
+
+                        <div class="bar">
+
+                            <div
+                                id="battery-fill"
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-box">
+
+                        <p>
+                            🔎 Pistas:
+                            <strong id="clue-number">
+                                0
+                            </strong>
+                        </p>
+
+                        <p>
+                            🎒 Itens:
+                            <strong id="item-number">
+                                0
+                            </strong>
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- MISSÃO -->
+
+                <div class="mission">
+
+                    <h2>
+                        🎯 MISSÃO ATUAL
+                    </h2>
+
+                    <p id="mission-text">
+                        Descubra onde você está.
+                    </p>
+
+                </div>
+
+
+                <!-- HISTÓRIA -->
+
+                <div
+                    id="story-text"
+                    class="story"
+                ></div>
+
+
+                <!-- ESCOLHAS -->
+
+                <div
+                    id="choices"
+                    class="choices"
+                ></div>
+
+
+                <!-- INVENTÁRIO -->
+
+                <div class="inventory">
+
+                    <h2>
+                        🎒 INVENTÁRIO
+                    </h2>
+
+                    <div id="inventory-list">
+
+                        <span class="empty">
+                            Nenhum item encontrado.
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- GAME OVER -->
+
+            <section
+                id="gameover-screen"
+                class="screen hidden"
+            >
+
+                <div class="end-box">
+
+                    <h2>
+                        FIM DE JOGO
+                    </h2>
+
+                    <p>
+                        Sua sanidade chegou a zero.
+                    </p>
+
+                    <button onclick="startGame()">
+                        TENTAR NOVAMENTE
+                    </button>
+
+                </div>
+
+            </section>
+
+
+            <!-- VITÓRIA -->
+
+            <section
+                id="victory-screen"
+                class="screen hidden"
+            >
+
+                <div class="end-box">
+
+                    <h2 id="ending-title">
+                        VOCÊ ESCAPOU!
+                    </h2>
+
+                    <p id="ending-text"></p>
+
+                    <button onclick="startGame()">
+                        JOGAR NOVAMENTE
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
